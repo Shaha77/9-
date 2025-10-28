@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Практическая работа №9</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    .carousel-item img {
+      height: 400px;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body class="bg-light">
+
+  <div class="container mt-4">
+    <header class="row mb-4">
+      <h1 class="col-12 text-center text-primary fw-bold display-4">Добро пожаловать</h1>
+      <p class="col-12 text-center text-muted fst-italic lead">Bootstrap: компоненты и сетка</p>
+    </header>
+
+    <!-- Сетка -->
+    <section class="row mb-4 text-center">
+      <div class="col-md-4 col-sm-6 bg-light p-3 border border-primary rounded">Колонка 1</div>
+      <div class="col-md-4 col-sm-6 bg-light p-3 border border-success rounded">Колонка 2</div>
+      <div class="col-md-4 col-sm-12 bg-light p-3 border border-info rounded">Колонка 3</div>
+    </section>
+
+    <!-- Carousel -->
+    <section class="mb-4">
+      <div id="carouselExampleIndicators" class="carousel slide shadow" data-bs-ride="carousel" data-bs-interval="2000">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="p1.jpg" class="d-block w-100" alt="Слайд 1">
+          </div>
+          <div class="carousel-item">
+            <img src="p2.jpg" class="d-block w-100" alt="Слайд 2">
+          </div>
+          <div class="carousel-item">
+            <img src="p3.jpg" class="d-block w-100" alt="Слайд 3">
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Accordion -->
+    <section class="accordion mb-4 shadow-sm bg-white rounded p-3" id="faqAccordion">
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+            Как работает адаптивная сеточная система Bootstrap?
+          </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Bootstrap использует 12-колоночную систему, основанную на flex-контейнерах. Сетка формируется с помощью классов container, row и col-*, где * — количество колонок или точка адаптации (например, col-md-6). Система адаптивная — это значит, что элементы автоматически перестраиваются под ширину экрана, обеспечивая корректное отображение на всех устройствах.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingTwo">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+            Для чего используется компонент Carousel и как им управлять?
+          </button>
+        </h2>
+        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Компонент Carousel применяется для создания слайдеров с изображениями, текстом или любыми другими элементами. Он используется для привлечения внимания к визуальному контенту. Управление осуществляется с помощью стрелок, индикаторов и автоматической прокрутки, которую можно настроить через атрибут data-bs-interval или JavaScript.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingThree">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+            В каких случаях целесообразно использовать компонент Accordion?
+          </button>
+        </h2>
+        <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Accordion удобно применять при отображении большого количества информации в сжатом виде — например, в разделах «Часто задаваемые вопросы» (FAQ), справке или инструкциях. Он позволяет открывать только один блок одновременно, экономя место и улучшая восприятие контента.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingFour">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+            Как создать модальное окно и организовать взаимодействие с ним?
+          </button>
+        </h2>
+        <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Модальное окно создаётся с использованием структуры modal, где содержится заголовок, тело и футер с кнопками. Оно открывается по нажатию кнопки с атрибутом data-bs-toggle="modal" и data-bs-target="#id". Внутри можно разместить форму или текст. Закрытие и отправка реализуются с помощью стандартных компонентов Bootstrap и HTML-форм.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingFive">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive">
+            Назовите особенности типографики и классов для оформления текста в Bootstrap.
+          </button>
+        </h2>
+        <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Bootstrap предлагает широкий набор классов для оформления текста: text-primary, text-muted, fw-bold, fst-italic, text-center, lead и другие. С их помощью можно быстро задать цвет, начертание, размер, выравнивание и визуальные акценты. Эти классы упрощают стилизацию и обеспечивают единый стиль на всей странице.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal Trigger -->
+    <button class="btn btn-primary mb-4 px-4 py-2" data-bs-toggle="modal" data-bs-target="#contactModal">
+      Открыть форму
+    </button>
+
+    <!-- Modal -->
+    <div class="modal fade" id="contactModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <form>
+            <div class="modal-header">
+              <h5 class="modal-title">Связаться с нами</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="mb-3">
+                <label for="nameInput" class="form-label">Имя</label>
+                <input type="text" class="form-control" id="nameInput" required>
+              </div>
+              <div class="mb-3">
+                <label for="emailInput" class="form-label">Email</label>
+                <input type="email" class="form-control" id="emailInput" required>
+              </div>
+              <div class="mb-3">
+                <label for="messageInput" class="form-label">Сообщение</label>
+                <textarea class="form-control" id="messageInput" rows="3" required></textarea>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="submit" class="btn btn-success">Отправить</button>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+    [...tooltipTriggerList].forEach(el => new bootstrap.Tooltip(el));
+  </script>
+</body>
+</html>
